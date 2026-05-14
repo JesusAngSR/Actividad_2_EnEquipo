@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+    <%- include('../includes/head') %>
+    <body>
+        <%- include('../includes/header') %>
+            <h1 class="titulo">
+                Destinos 2026
+            </h1>
+            <section class="grid">
+                <% destinos.forEach(destino=> { %>
+                    <div class="card">
+                        <img src="<%= destino.imagen %>" alt="<%= destino.nombre %>">
+                        <h2>
+                            <%= destino.nombre %>
+                        </h2>
+                        <p>
+                            Precio:
+                            <%= destino.precio %>
+                        </p>
+                        <p>
+                            Dificultad:
+                            <%= destino.dificultad %>
+                        </p>
+                    </div>
+                <% }) %>
+            </section>
+        <%- include('../includes/scripts') %>
+    </body>
+</html>

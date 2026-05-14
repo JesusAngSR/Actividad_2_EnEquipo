@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+    <%- include('../includes/head.ejs') %>
+    <body>
+        <%- include('../includes/header.ejs') %>
+            <h1>Planifica tu Viaje</h1>
+            <form action="/reservar" method="POST">
+                <input type="text" name="nombre" placeholder="Nombre" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <select name="destino">
+                    <% destinos.forEach(destino=> { %>
+                        <option value="<%= destino.nombre %>">
+                            <%= destino.nombre %>
+                        </option>
+                    <% }) %>
+                </select>
+                <textarea name="mensaje" placeholder="Mensaje"></textarea>
+                <button type="submit">
+                    Reservar
+                </button>
+            </form>
+            <footer>
+                <h3>Redes Sociales</h3>
+                <p>Instagram</p>
+                <p>Facebook</p>
+                <p>Twitter</p>
+            </footer>
+        <%- include('../includes/scripts.ejs') %>
+    </body>
+</html>
